@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SalarySe Sales Mastery Training</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .logo {
+            font-size: 2.5em;
+            font-weight: bold;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            background: #f0f0f0;
+            border-radius: 25px;
+            padding: 5px;
+            margin: 20px 0;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #00c851, #007e33);
+            height: 20px;
+            border-radius: 20px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .module-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: none;
+        }
+        
+        .module-card.active {
+            display: block;
+        }
+        
+        .module-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .module-number {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-right: 20px;
+        }
+        
+        .module-title {
+            font-size: 1.8em;
+            color: #333;
+        }
+        
+        .content-section {
+            margin-bottom: 25px;
+        }
+        
+        .content-section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+        
+        .script-box {
+            background: #f8f9ff;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-style: italic;
+        }
+        
+        .objection-item {
+            background: #fff5f5;
+            border-left: 4px solid #e53e3e;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+        }
+        
+        .objection-question {
+            font-weight: bold;
+            color: #e53e3e;
+            margin-bottom: 10px;
+        }
+        
+        .objection-answer {
+            color: #2d3748;
+            font-style: italic;
+        }
+        
+        .quiz-container {
+            background: #f0f8ff;
+            border-radius: 10px;
+            padding: 25px;
+            margin: 25px 0;
+        }
+        
+        .question {
+            font-weight: bold;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .options {
+            display: grid;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .option {
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .option:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+        
+        .option.selected {
+            border-color: #667eea;
+            background: #667eea;
+            color: white;
+        }
+        
+        .option.correct {
+            border-color: #00c851;
+            background: #00c851;
+            color: white;
+        }
+        
+        .option.incorrect {
+            border-color: #ff4444;
+            background: #ff4444;
+            color: white;
+        }
+        
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+        
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 30px;
+        }
+        
+        .module-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .module-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .module-preview:hover {
+            transform: translateY(-5px);
+        }
+        
+        .module-preview.completed {
+            background: linear-gradient(135deg, #00c851, #007e33);
+            color: white;
+        }
+        
+        .stats {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .stat-item {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .stat-label {
+            color: #666;
+            margin-top: 5px;
+        }
+        
+        .user-form {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .module-card {
+                padding: 20px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- User Registration Form -->
+        <div id="userForm" class="user-form">
+            <h2>Welcome to SalarySe Sales Mastery Training</h2>
+            <p>Please enter your details to begin the training:</p>
+            <form id="registrationForm">
+                <div class="form-group">
+                    <label for="userName">Full Name:</label>
+                    <input type="text" id="userName" name="userName" required>
+                </div>
+                <div class="form-group">
+                    <label for="userEmployee">Employee ID:</label>
+                    <input type="text" id="userEmployee" name="userEmployee" required>
+                </div>
+                <div class="form-group">
+                    <label for="userPhone">Phone Number:</label>
+                    <input type="tel" id="userPhone" name="userPhone" required>
+                </div>
+                <button type="submit" class="btn">Start Training</button>
+            </form>
+        </div>
+
+        <!-- Main Training Interface -->
+        <div id="trainingInterface" class="hidden">
+            <!-- Header -->
+            <div class="header">
+                <div class="logo">SalarySe Sales Mastery</div>
+                <p>Master the Art of Credit Card Sales</p>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressBar">0% Complete</div>
+                </div>
+            </div>
+
+            <!-- Stats Dashboard -->
+            <div class="stats">
+                <div class="stat-item">
+                    <div class="stat-number" id="completedModules">0</div>
+                    <div class="stat-label">Modules Completed</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="quizScore">0%</div>
+                    <div class="stat-label">Average Quiz Score</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number" id="timeSpent">0</div>
+                    <div class="stat-label">Minutes Spent</div>
+                </div>
+            </div>
+
+            <!-- Module Overview -->
+            <div id="moduleOverview" class="module-card active">
+                <h2>Training Modules Overview</h2>
+                <p>Select a module to begin your training journey:</p>
+                <div class="module-list" id="moduleList">
+                    <!-- Modules will be generated here -->
+                </div>
+            </div>
+
+            <!-- Training Modules will be generated here -->
+            
+            <!-- Navigation -->
+            <div class="navigation">
+                <button class="btn" id="prevBtn" onclick="previousModule()">← Previous</button>
+                <button class="btn" id="homeBtn" onclick="showOverview()">🏠 Home</button>
+                <button class="btn" id="nextBtn" onclick="nextModule()">Next →</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Training Data
+        const trainingModules = [
+            {
+                id: 1,
+                title: "SalarySe Product Knowledge",
+                content: {
+                    sections: [
+                        {
+                            title: "About SalarySe",
+                            content: "SalarySe is India's leading salary-powered fintech platform serving 10 crore+ salaried individuals. We specialize in financial solutions for lower to middle-class salaried employees (60% of India's salaried workforce)."
+                        },
+                        {
+                            title: "RBL Bank SalarySe UP Credit Card",
+                            content: "Our flagship product is a 100% virtual credit card with instant approval, salary-based credit limits, UPI integration, and exclusive rewards."
+                        }
+                    ]
+                },
+                quiz: {
+                    question: "What is the main advantage of SalarySe's credit card?",
+                    options: [
+                        "Physical card delivery in 24 hours",
+                        "100% virtual card with instant approval",
+                        "No credit limit restrictions",
+                        "Works only with specific banks"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                id: 2,
+                title: "The Perfect Opening",
+                content: {
+                    sections: [
+                        {
+                            title: "First 30 Seconds Rule",
+                            content: "Your opening statement must capture attention, establish credibility, and create interest within the first 30 seconds."
+                        },
+                        {
+                            title: "English Opening Script",
+                            content: "Good [morning/afternoon] Sir/Madam! This is [Your Name] from SalarySe, India's leading salary-powered fintech platform. I'm calling because we have an EXCLUSIVE opportunity for salaried professionals like yourself. We're offering instant approval for a premium virtual credit card with no joining fees - but this offer is only valid until [date]. May I have just 2 minutes to explain how this can benefit you immediately?"
+                        }
+                    ]
+                },
+                quiz: {
+                    question: "How long should your opening statement take?",
+                    options: [
+                        "1 minute",
+                        "30 seconds",
+                        "2 minutes",
+                        "45 seconds"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                id: 3,
+                title: "Creating Urgency",
+                content: {
+                    sections: [
+                        {
+                            title: "FOMO Technique",
+                            content: "Fear of Missing Out (FOMO) is a powerful psychological trigger. Use time-sensitive offers, limited availability, and exclusive access to create urgency."
+                        },
+                        {
+                            title: "Urgency Phrases",
+                            content: "• 'This zero joining fee offer expires today'\n• 'I can hold this offer for you, but only for the next 10 minutes'\n• 'Once I disconnect, this promotional rate won't be available'\n• 'Today is the last day of our special salaried employee campaign'"
+                        }
+                    ]
+                },
+                quiz: {
+                    question: "Which is the best urgency phrase?",
+                    options: [
+                        "Think about it and call us back",
+                        "This offer is available anytime",
+                        "I can hold this offer for you, but only for the next 10 minutes",
+                        "No rush, take your time"
+                    ],
+                    correct: 2
+                }
+            },
+            {
+                id: 4,
+                title: "Handling Objections",
+                content: {
+                    sections: [
+                        {
+                            title: "Top 3 Objections",
+                            content: "The most common objections you'll face are: 'I already have a credit card', 'I don't need a credit card', and 'I'll think about it'."
+                        },
+                        {
+                            title: "Objection Response Framework",
+                            content: "1. Acknowledge the concern\n2. Ask clarifying questions\n3. Present alternative perspective\n4. Redirect to benefits\n5. Ask for commitment"
+                        }
+                    ]
+                },
+                quiz: {
+                    question: "When customer says 'I already have a credit card', what should you do first?",
+                    options: [
+                        "End the call immediately",
+                        "Acknowledge and ask about their current experience",
+                        "Argue that our card is better",
+                        "Offer a discount"
+                    ],
+                    correct: 1
+                }
+            },
+            {
+                id: 5,
+                title: "Closing Techniques",
+                content: {
+                    sections: [
+                        {
+                            title: "Assumptive Close",
+                            content: "Act as if the customer has already decided to proceed. Example: 'Great! Let me start with your name and mobile number for verification...'"
+                        },
+                        {
+                            title: "Alternative Close",
+                            content: "Give the customer choices that lead to the same outcome. Example: 'Would you prefer the virtual card to be linked to your personal mobile or office mobile?'"
+                        }
+                    ]
+                },
+                quiz: {
+                    question: "What is an assumptive close?",
+                    options: [
+                        "Assuming the customer will say no",
+                        "Acting as if the customer has already agreed",
+                        "Assuming the call will be short",
+                        "Guessing customer's needs"
+                    ],
+                    correct: 1
+                }
+            }
+        ];
+
+        // Global variables
+        let currentUser = {};
+        let currentModule = 0;
+        let userProgress = {
+            completedModules: [],
+            quizScores: [],
+            timeSpent: 0,
+            startTime: null
+        };
+
+        // Initialize application
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user data exists
+            const savedUser = localStorage.getItem('salaryseUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                const savedProgress = localStorage.getItem('salaryseProgress');
+                if (savedProgress) {
+                    userProgress = JSON.parse(savedProgress);
+                }
+                showTrainingInterface();
+            }
+        });
+
+        // Handle user registration
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            currentUser = {
+                name: document.getElementById('userName').value,
+                employeeId: document.getElementById('userEmployee').value,
+                phone: document.getElementById('userPhone').value,
+                registrationTime: new Date().toISOString()
+            };
+            
+            localStorage.setItem('salaryseUser', JSON.stringify(currentUser));
+            userProgress.startTime = Date.now();
+            saveProgress();
+            
+            showTrainingInterface();
+        });
+
+        function showTrainingInterface() {
+            document.getElementById('userForm').classList.add('hidden');
+            document.getElementById('trainingInterface').classList.remove('hidden');
+            
+            generateModules();
+            updateStats();
+            startTimeTracking();
+        }
+
+        function generateModules() {
+            const moduleList = document.getElementById('moduleList');
+            moduleList.innerHTML = '';
+            
+            trainingModules.forEach((module, index) => {
+                // Create module preview
+                const preview = document.createElement('div');
+                preview.className = 'module-preview';
+                preview.onclick = () => showModule(index + 1);
+                
+                if (userProgress.completedModules.includes(module.id)) {
+                    preview.classList.add('completed');
+                }
+                
+                preview.innerHTML = `
+                    <h3>Module ${module.id}</h3>
+                    <p>${module.title}</p>
+                    ${userProgress.completedModules.includes(module.id) ? '<p>✅ Completed</p>' : ''}
+                `;
+                
+                moduleList.appendChild(preview);
+                
+                // Create full module
+                const moduleCard = document.createElement('div');
+                moduleCard.className = 'module-card';
+                moduleCard.id = `module${module.id}`;
+                
+                let sectionsHTML = '';
+                module.content.sections.forEach(section => {
+                    sectionsHTML += `
+                        <div class="content-section">
+                            <h3>${section.title}</h3>
+                            <p>${section.content.replace(/\n/g, '<br>')}</p>
+                        </div>
+                    `;
+                });
+                
+                moduleCard.innerHTML = `
+                    <div class="module-header">
+                        <div class="module-number">${module.id}</div>
+                        <div class="module-title">${module.title}</div>
+                    </div>
+                    ${sectionsHTML}
+                    <div class="quiz-container">
+                        <h3>Knowledge Check</h3>
+                        <div class="question">${module.quiz.question}</div>
+                        <div class="options" id="options${module.id}">
+                            ${module.quiz.options.map((option, i) => 
+                                `<div class="option" onclick="selectOption(${module.id}, ${i})">${option}</div>`
+                            ).join('')}
+                        </div>
+                        <button class="btn" onclick="checkQuizAnswer(${module.id})" id="checkBtn${module.id}">Check Answer</button>
+                        <button class="btn hidden" onclick="completeModule(${module.id})" id="completeBtn${module.id}">Complete Module</button>
+                    </div>
+                `;
+                
+                document.querySelector('.container').appendChild(moduleCard);
+            });
+        }
+
+        function showModule(moduleId) {
+            // Hide all modules
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            
+            // Show selected module
+            document.getElementById(`module${moduleId}`).classList.add('active');
+            currentModule = moduleId;
+            
+            updateNavigation();
+        }
+
+        function showOverview() {
+            document.querySelectorAll('.module-card').forEach(card => {
+                card.classList.remove('active');
+            });
+            document.getElementById('moduleOverview').classList.add('active');
+            currentModule = 0;
+            updateNavigation();
+        }
+
+        function nextModule() {
+            if (currentModule < trainingModules.length) {
+                showModule(currentModule + 1);
+            }
+        }
+
+        function previousModule() {
+            if (currentModule > 1) {
+                showModule(currentModule - 1);
+            } else {
+                showOverview();
+            }
+        }
+
+        function updateNavigation() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            prevBtn.style.display = currentModule === 0 ? 'none' : 'inline-block';
+            nextBtn.style.display = currentModule === trainingModules.length ? 'none' : 'inline-block';
+        }
+
+        let selectedOption = {};
+
+        function selectOption(moduleId, optionIndex) {
+            // Clear previous selections
+            document.querySelectorAll(`#options${moduleId} .option`).forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            // Select current option
+            document.querySelectorAll(`#options${moduleId} .option`)[optionIndex].classList.add('selected');
+            selectedOption[moduleId] = optionIndex;
+        }
+
+        function checkQuizAnswer(moduleId) {
+            const module = trainingModules.find(m => m.id === moduleId);
+            const correctAnswer = module.quiz.correct;
+            const userAnswer = selectedOption[moduleId];
+            
+            const options = document.querySelectorAll(`#options${moduleId} .option`);
+            
+            // Show correct/incorrect
+            options.forEach((option, index) => {
+                if (index === correctAnswer) {
+                    option.classList.add('correct');
+                } else if (index === userAnswer && userAnswer !== correctAnswer) {
+                    option.classList.add('incorrect');
+                }
+            });
+            
+            // Record score
+            const isCorrect = userAnswer === correctAnswer;
+            userProgress.quizScores.push({
+                moduleId: moduleId,
+                correct: isCorrect,
+                timestamp: new Date().toISOString()
+            });
+            
+            // Update UI
+            document.getElementById(`checkBtn${moduleId}`).classList.add('hidden');
+            document.getElementById(`completeBtn${moduleId}`).classList.remove('hidden');
+            
+            saveProgress();
+        }
+
+        function completeModule(moduleId) {
+            if (!userProgress.completedModules.includes(moduleId)) {
+                userProgress.completedModules.push(moduleId);
+            }
+            
+            saveProgress();
+            updateStats();
+            updateProgress();
+            
+            // Update module preview
+            document.querySelectorAll('.module-preview').forEach((preview, index) => {
+                if (index + 1 === moduleId) {
+                    preview.classList.add('completed');
+                    preview.innerHTML += '<p>✅ Completed</p>';
+                }
+            });
+            
+            // Show next module or completion message
+            if (moduleId < trainingModules.length) {
+                setTimeout(() => {
+                    showModule(moduleId + 1);
+                }, 1000);
+            } else {
+                setTimeout(() => {
+                    alert('🎉 Congratulations! You have completed all training modules!');
+                    showOverview();
+                }, 1000);
+            }
+        }
+
+        function updateStats() {
+            document.getElementById('completedModules').textContent = userProgress.completedModules.length;
+            
+            const totalQuizzes = userProgress.quizScores.length;
+            const correctQuizzes = userProgress.quizScores.filter(q => q.correct).length;
+            const avgScore = totalQuizzes > 0 ? Math.round((correctQuizzes / totalQuizzes) * 100) : 0;
+            document.getElementById('quizScore').textContent = avgScore + '%';
+            
+            document.getElementById('timeSpent').textContent = Math.round(userProgress.timeSpent / 60000);
+        }
+
+        function updateProgress() {
+            const progress = (userProgress.completedModules.length / trainingModules.length) * 100;
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = progress + '%';
+            progressBar.textContent = Math.round(progress) + '% Complete';
+        }
+
+        function saveProgress() {
+            localStorage.setItem('salaryseProgress', JSON.stringify(userProgress));
+            
+            // Send data to admin (simulated - in real implementation, this would be an API call)
+            const adminData = {
+                user: currentUser,
+                progress: userProgress,
+                timestamp: new Date().toISOString()
+            };
+            
+            console.log('Admin Data:', adminData);
+            
+            // In a real implementation, you would send this to your backend
+            // fetch('/api/training-progress', {
+            //     method: 'POST',
+            //     headers: { 'Content-Type': 'application/json' },
+            //     body: JSON.stringify(adminData)
+            // });
+        }
+
+        function startTimeTracking() {
+            setInterval(() => {
+                if (userProgress.startTime) {
+                    userProgress.timeSpent = Date.now() - userProgress.startTime;
+                    updateStats();
+                }
+            }, 60000); // Update every minute
+        }
+
+        // Initialize navigation
+        updateNavigation();
+    </script>
+</body>
+</html>
